@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070914"><title>CrowdPin — Interactive demo</title>
+  <link rel="icon" href="../assets/crowdpin-icon.png"><link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header><a class="brand" href="index.html"><img src="../assets/crowdpin-icon.png" alt=""><span>CrowdPin</span></a><div class="demo-tag"><i></i> SIMULATED LIVE DEMO</div><button class="reset" id="resetDemo">Reset demo</button></header>
+  <main>
+    <aside class="story">
+      <p class="eyebrow">TONIGHT · PULSE ARENA</p>
+      <h1>Bring yourself<br>back to the crew.</h1>
+      <p class="intro">This demo simulates a packed concert with four friends. Create the group, save their spot, then guide Alex back through the crowd.</p>
+      <ol id="steps">
+        <li class="active" data-step="1"><b>1</b><span><strong>Create a temporary group</strong><small>Anonymous and gone after the show</small></span></li>
+        <li data-step="2"><b>2</b><span><strong>Choose the venue</strong><small>Load its stage and landmarks</small></span></li>
+        <li data-step="3"><b>3</b><span><strong>Leave and find the crew</strong><small>Follow live, human directions</small></span></li>
+      </ol>
+      <div class="fake-data"><span>FAKE DATA</span><p>Mia, Noah, Léa and Alex · 82% battery · Bluetooth mesh · three crowd-density zones</p></div>
+    </aside>
+
+    <section class="device" aria-label="CrowdPin app demo">
+      <div class="phone-bar"><span>21:42</span><i></i><span>▮▮▮ 82%</span></div>
+
+      <div class="screen active" id="screenGroup">
+        <div class="app-brand"><img src="../assets/crowdpin-icon.png" alt=""><span>CROWDPIN</span></div>
+        <div class="screen-copy"><p class="kicker">START A GROUP</p><h2>Who are we finding tonight?</h2><p>No account needed. This group automatically expires tomorrow morning.</p></div>
+        <label>Your nickname<input id="nickname" value="Alex" maxlength="18"></label>
+        <label>Group name<input id="groupName" value="Fosse Crew" maxlength="24"></label>
+        <div class="avatar-row" id="avatars"><button class="selected">⚡</button><button>🎧</button><button>🪩</button><button>🌙</button><button>🔥</button></div>
+        <button class="primary-action" id="createGroup">Create group <span>→</span></button>
+        <p class="privacy">◇ Private by default · No permanent history</p>
+      </div>
+
+      <div class="screen" id="screenVenue">
+        <button class="back" data-back="screenGroup">‹</button><p class="kicker">CHOOSE VENUE</p><h2>Where are you tonight?</h2><p class="sub">Venue landmarks make directions useful when GPS drifts.</p>
+        <div class="venue-list">
+          <button class="venue selected" data-venue="Pulse Arena"><span class="venue-art purple">♫</span><span><b>Pulse Arena</b><small>Paris · Main stage · 38K here</small></span><i>✓</i></button>
+          <button class="venue" data-venue="Solar Garden"><span class="venue-art green">✦</span><span><b>Solar Garden</b><small>Lyon · Open air · 12K here</small></span><i></i></button>
+          <button class="venue" data-venue="Nebula Stage"><span class="venue-art blue">◈</span><span><b>Nebula Stage</b><small>Brussels · Hall B · 8K here</small></span><i></i></button>
+        </div>
+        <div class="connection"><i></i><span><b>Offline mesh available</b><small>Nearby phones can connect without internet</small></span></div>
+        <button class="primary-action" id="enterVenue">Enter venue <span>→</span></button>
+      </div>
+
+      <div class="screen map-screen" id="screenMap">
+        <div class="map-head"><div><p class="kicker" id="venueLabel">PULSE ARENA</p><h2 id="groupLabel">Fosse Crew</h2></div><div class="mesh"><i></i> Mesh · 4</div></div>
+        <div class="map">
+          <div class="stage">STAGE<i></i></div><div class="screen-landmark left">▣ LEFT SCREEN</div><div class="screen-landmark booth">SOUND BOOTH</div><div class="screen-landmark bar">BAR</div><div class="screen-landmark wc">WC</div>
+          <div class="density red-zone"></div><div class="density amber-zone"></div><div class="grid"></div>
+          <div class="friend mia">🎧<small>Mia</small></div><div class="friend noah">🔥<small>Noah</small></div><div class="friend lea">🪩<small>Léa</small></div>
+          <div class="route-line" id="routeLine"></div><div class="user-dot" id="userDot"><i></i></div>
+          <div class="heat-key"><i class="easy"></i>Easy <i class="busy"></i>Busy <i class="blocked"></i>Blocked</div>
+        </div>
+        <div class="guidance-card"><div class="turn" id="turnIcon">↖</div><span><b id="distanceLabel">Friends are 24 m away</b><small id="hintLabel">Head toward the left screen</small></span><em>LIVE</em></div>
+        <button class="primary-action" id="guideButton">Guide me back <span>→</span></button>
+        <div class="tool-row"><button id="arButton">⌁<small>AR view</small></button><button id="beaconButton">◎<small>I'm here</small></button><button class="sos" id="sosButton">SOS</button></div>
+      </div>
+
+      <div class="screen guide-screen" id="screenGuide">
+        <div class="guide-top"><button class="back" data-back="screenMap">‹</button><div class="mesh"><i></i> LIVE</div></div>
+        <p class="kicker">GUIDING TO FOSSE CREW</p><div class="big-arrow" id="bigArrow">↖</div><h2 id="guideInstruction">Turn left toward the screen</h2><div class="big-distance"><strong id="guideDistance">24</strong><span>meters away</span></div>
+        <div class="progress"><i id="progressBar"></i></div><p class="landmark-copy" id="landmarkCopy">Use the left screen as your landmark. The sound booth should stay behind you.</p>
+        <div class="guide-friends"><span>🎧</span><span>🔥</span><span>🪩</span><p><b>Fosse Crew</b><small>Signal strong · 3 friends together</small></p></div>
+        <button class="beacon-action" id="guideBeacon">◎ Tell them “I’m here”</button>
+      </div>
+
+      <div class="overlay" id="overlay"><div class="modal"><div class="pulse-icon" id="modalIcon">◎</div><h3 id="modalTitle">Beacon sent</h3><p id="modalText">Your friends’ phones are flashing and vibrating. Keep this screen open.</p><button id="closeModal">Got it</button></div></div>
+    </section>
+  </main>
+  <script src="demo.js"></script>
+</body></html>

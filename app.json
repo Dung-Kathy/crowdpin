@@ -1,0 +1,33 @@
+{
+  "expo": {
+    "name": "CrowdPin",
+    "slug": "crowdpin",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/crowdpin-icon.png",
+    "scheme": "crowdpin",
+    "platforms": ["ios", "android"],
+    "plugins": [
+      ["expo-splash-screen", { "image": "./assets/crowdpin-icon.png", "resizeMode": "contain", "backgroundColor": "#0B1220" }],
+      ["expo-camera", { "cameraPermission": "Allow CrowdPin to use the camera for live AR guidance. Images are never recorded or uploaded.", "microphonePermission": false }],
+      ["expo-location", { "locationWhenInUsePermission": "Allow CrowdPin to use your position and compass while guiding you back to your group." }]
+    ],
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.crowdpin.app",
+      "infoPlist": {
+        "NSMotionUsageDescription": "CrowdPin uses device motion to keep the AR direction arrow aligned with your group."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/crowdpin-icon.png",
+        "backgroundColor": "#0B1220"
+      },
+      "permissions": ["CAMERA", "ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "BLUETOOTH_SCAN", "BLUETOOTH_CONNECT", "BLUETOOTH_ADVERTISE", "VIBRATE"]
+    }
+  }
+}

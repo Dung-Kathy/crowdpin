@@ -1,0 +1,9 @@
+{
+  "root": true,
+  "extends": ["universe/native"],
+  "rules": {
+    "import/namespace": "off",
+    "prettier/prettier": "off",
+    "import/order": "off"
+  }
+}
