@@ -17,3 +17,4 @@ android
 ios
 .idea
 .vscode
+coverage/
