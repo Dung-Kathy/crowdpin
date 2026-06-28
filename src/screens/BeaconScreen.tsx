@@ -19,7 +19,7 @@ export function BeaconScreen() {
         <Text style={styles.statsLabel}>Active signals</Text>
         <Text style={styles.statsValue}>Flashing avatar · Beacon pulse · Vibration alert</Text>
       </View>
-      <Pressable style={styles.deactivateButton} onPress={() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined)}>
+      <Pressable style={styles.deactivateButton} onPress={() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch((error: unknown) => console.warn('CrowdPin: haptic feedback failed:', error))}>
         <Text style={styles.deactivateText}>Stop beacon</Text>
       </Pressable>
     </View>

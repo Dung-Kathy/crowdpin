@@ -12,7 +12,7 @@ export function SettingsScreen() {
         <Text style={styles.alertTitle}>SOS ready</Text>
         <Text style={styles.alertText}>Beacon and alert gesture will notify nearby friends and group members.</Text>
       </View>
-      <Pressable style={styles.sosButton} onPress={() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined)}>
+      <Pressable style={styles.sosButton} onPress={() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch((error: unknown) => console.warn('CrowdPin: haptic feedback failed:', error))}>
         <Text style={styles.sosText}>Send SOS</Text>
       </Pressable>
     </View>

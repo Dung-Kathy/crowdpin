@@ -37,7 +37,10 @@ export function ARModeScreen() {
           setHeading(nextHeading);
         });
       }
-    }).catch(() => setLocationGranted(false));
+    }).catch((error: unknown) => {
+      console.warn('CrowdPin: location permission request failed:', error);
+      setLocationGranted(false);
+    });
 
     return () => {
       headingSubscription?.remove();
@@ -85,7 +88,7 @@ export function ARModeScreen() {
         <Text style={styles.eyebrow}>AR GUIDANCE</Text>
         <Text style={styles.instruction}>{instruction}</Text>
         <Text style={styles.landmark}>Keep the stage on your right. Pass the sound booth.</Text>
-        <Pressable style={styles.beaconButton} onPress={() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined)}>
+        <Pressable style={styles.beaconButton} onPress={() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch((error: unknown) => console.warn('CrowdPin: haptic feedback failed:', error))}>
           <Text style={styles.beaconText}>◎ Tell them “I'm here”</Text>
         </Pressable>
       </View>
