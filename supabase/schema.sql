@@ -136,24 +136,72 @@ alter table navigation_sessions enable row level security;
 
 drop policy if exists "users read self" on users;
 drop policy if exists "users update self" on users;
+drop policy if exists "users insert self" on users;
 drop policy if exists "members read own membership" on members;
+drop policy if exists "members insert self" on members;
 drop policy if exists "group members read group" on groups;
+drop policy if exists "authenticated create group" on groups;
 drop policy if exists "group members read positions" on saved_positions;
 drop policy if exists "users write own positions" on saved_positions;
 drop policy if exists "group members read beacons" on beacons;
 drop policy if exists "users write own beacons" on beacons;
+drop policy if exists "group members read messages" on messages;
+drop policy if exists "group members write messages" on messages;
+drop policy if exists "group members read crowd density" on crowd_density;
+drop policy if exists "group members read navigation" on navigation_sessions;
+drop policy if exists "users write own navigation" on navigation_sessions;
+drop policy if exists "authenticated read venues" on venues;
 
+-- users: read/update/insert self
 create policy "users read self" on users for select using (id = auth.uid());
 create policy "users update self" on users for update using (id = auth.uid());
+create policy "users insert self" on users for insert with check (id = auth.uid());
+
+-- members: read own membership, insert self into groups
 create policy "members read own membership" on members for select using (user_id = auth.uid());
+create policy "members insert self" on members for insert with check (user_id = auth.uid());
+
+-- groups: read if member, any authenticated user can create
 create policy "group members read group" on groups for select using (
   exists (select 1 from members m where m.group_id = groups.id and m.user_id = auth.uid())
 );
+create policy "authenticated create group" on groups for insert with check (auth.uid() is not null);
+
+-- saved_positions: group members can read, users write own
 create policy "group members read positions" on saved_positions for select using (
   exists (select 1 from members m where m.group_id = saved_positions.group_id and m.user_id = auth.uid())
 );
 create policy "users write own positions" on saved_positions for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- beacons: group members can read, users write own
 create policy "group members read beacons" on beacons for select using (
   exists (select 1 from members m where m.group_id = beacons.group_id and m.user_id = auth.uid())
 );
 create policy "users write own beacons" on beacons for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- messages: group members can read and write
+create policy "group members read messages" on messages for select using (
+  exists (select 1 from members m where m.group_id = messages.group_id and m.user_id = auth.uid())
+);
+create policy "group members write messages" on messages for insert with check (
+  user_id = auth.uid() and
+  exists (select 1 from members m where m.group_id = messages.group_id and m.user_id = auth.uid())
+);
+
+-- crowd_density: any group member at that venue can read (read-only for clients)
+create policy "group members read crowd density" on crowd_density for select using (
+  exists (
+    select 1 from members m
+    join groups g on g.id = m.group_id
+    where g.venue_id = crowd_density.venue_id and m.user_id = auth.uid()
+  )
+);
+
+-- navigation_sessions: group members can read, users write own
+create policy "group members read navigation" on navigation_sessions for select using (
+  exists (select 1 from members m where m.group_id = navigation_sessions.group_id and m.user_id = auth.uid())
+);
+create policy "users write own navigation" on navigation_sessions for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- venues: any authenticated user can read
+create policy "authenticated read venues" on venues for select using (auth.uid() is not null);
