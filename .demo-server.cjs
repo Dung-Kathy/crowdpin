@@ -11,7 +11,13 @@ http.createServer((request, response) => {
   const resolved = path.resolve(root, relative.endsWith('/') ? `${relative}index.html` : relative);
   if (!resolved.startsWith(root)) { response.writeHead(403).end('Forbidden'); return; }
   fs.readFile(resolved, (error, data) => {
-    if (error) { response.writeHead(404).end('Not found'); return; }
+    if (error) {
+      if (error.code === 'EACCES') { response.writeHead(403).end('Forbidden'); }
+      else if (error.code === 'EISDIR') { response.writeHead(400).end('Bad request'); }
+      else if (error.code === 'ENOENT') { response.writeHead(404).end('Not found'); }
+      else { console.error('Demo server read error:', error.message); response.writeHead(500).end('Internal server error'); }
+      return;
+    }
     response.writeHead(200, { 'Content-Type': types[path.extname(resolved)] || 'application/octet-stream' });
     response.end(data);
   });
