@@ -3,9 +3,10 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Location from 'expo-location';
 import { DeviceMotion } from 'expo-sensors';
-import * as Haptics from 'expo-haptics';
 import { useNavigation } from '@react-navigation/native';
 import { theme } from '../theme/theme';
+import { GradientButton } from '../components/GradientButton';
+import { triggerSuccess } from '../lib/haptics';
 
 const TARGET_HEADING = 315; // Replaced by bearing(currentPosition, savedFriendPosition) in production.
 
@@ -57,7 +58,7 @@ export function ARModeScreen() {
         <View style={styles.permissionIcon}><Text style={styles.permissionIconText}>⌁</Text></View>
         <Text style={styles.permissionTitle}>Camera guidance</Text>
         <Text style={styles.permissionText}>CrowdPin uses the rear camera to place a direction arrow over the crowd. Images are never recorded or uploaded.</Text>
-        <Pressable style={styles.allowButton} onPress={() => requestCameraPermission()}><Text style={styles.allowText}>Allow camera</Text></Pressable>
+        <GradientButton label="Allow camera" onPress={() => requestCameraPermission()} style={styles.allowButton} />
         <Pressable style={styles.cancelButton} onPress={() => navigation.goBack()}><Text style={styles.cancelText}>Not now</Text></Pressable>
       </View>
     );
@@ -85,9 +86,7 @@ export function ARModeScreen() {
         <Text style={styles.eyebrow}>AR GUIDANCE</Text>
         <Text style={styles.instruction}>{instruction}</Text>
         <Text style={styles.landmark}>Keep the stage on your right. Pass the sound booth.</Text>
-        <Pressable style={styles.beaconButton} onPress={() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined)}>
-          <Text style={styles.beaconText}>◎ Tell them “I'm here”</Text>
-        </Pressable>
+        <GradientButton label={'◎ Tell them "I\'m here"'} onPress={() => triggerSuccess()} style={styles.beaconButton} />
       </View>
     </View>
   );
@@ -102,6 +101,6 @@ const styles = StyleSheet.create({
   compass: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(5,8,16,.7)', alignItems: 'center', justifyContent: 'center' }, compassText: { color: '#fff', fontSize: 10, fontWeight: '800' },
   target: { position: 'absolute', top: '29%', alignSelf: 'center', alignItems: 'center' }, avatarPulse: { width: 68, height: 68, borderRadius: 34, backgroundColor: 'rgba(124,92,255,.28)', borderWidth: 2, borderColor: '#B6A7FF', alignItems: 'center', justifyContent: 'center', shadowColor: theme.colors.primary, shadowRadius: 25, shadowOpacity: .8 }, avatar: { fontSize: 28 }, friendName: { color: '#fff', fontSize: 13, fontWeight: '800', marginTop: 9, backgroundColor: 'rgba(4,7,14,.7)', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 10 }, targetArrow: { color: theme.colors.accent, fontSize: 74, lineHeight: 80, fontWeight: '900', textShadowColor: 'rgba(30,215,96,.45)', textShadowRadius: 18 },
   reticle: { position: 'absolute', top: '54%', left: '50%', width: 28, height: 28, marginLeft: -14, marginTop: -14 }, reticleLine: { position: 'absolute', top: 13, left: 0, right: 0, height: 1, backgroundColor: 'rgba(255,255,255,.42)' }, vertical: { transform: [{ rotate: '90deg' }] },
-  bottomPanel: { position: 'absolute', left: 16, right: 16, bottom: 28, backgroundColor: 'rgba(8,12,24,.88)', borderRadius: 26, borderWidth: 1, borderColor: 'rgba(255,255,255,.12)', padding: 22 }, eyebrow: { color: theme.colors.accent, fontSize: 9, fontWeight: '800', letterSpacing: 1.5 }, instruction: { color: '#fff', fontSize: 23, lineHeight: 29, fontWeight: '900', marginTop: 9 }, landmark: { color: '#AAB3C4', fontSize: 12, lineHeight: 18, marginTop: 8 }, beaconButton: { height: 48, borderRadius: 15, backgroundColor: theme.colors.primary, marginTop: 17, alignItems: 'center', justifyContent: 'center' }, beaconText: { color: '#fff', fontWeight: '800', fontSize: 12 },
-  permissionPage: { flex: 1, backgroundColor: theme.colors.background, alignItems: 'center', justifyContent: 'center', padding: 30 }, permissionIcon: { width: 82, height: 82, borderRadius: 26, backgroundColor: 'rgba(124,92,255,.14)', alignItems: 'center', justifyContent: 'center', marginBottom: 24 }, permissionIconText: { color: theme.colors.primarySoft, fontSize: 34 }, permissionTitle: { color: theme.colors.text, fontSize: 28, fontWeight: '900', marginBottom: 12 }, permissionText: { color: theme.colors.textSubtle, textAlign: 'center', fontSize: 14, lineHeight: 22, maxWidth: 340 }, allowButton: { width: '100%', height: 54, backgroundColor: theme.colors.primary, borderRadius: 17, alignItems: 'center', justifyContent: 'center', marginTop: 28 }, allowText: { color: '#fff', fontWeight: '800' }, cancelButton: { padding: 18 }, cancelText: { color: theme.colors.textSubtle }
+  bottomPanel: { position: 'absolute', left: 16, right: 16, bottom: 28, backgroundColor: 'rgba(8,12,24,.88)', borderRadius: 26, borderWidth: 1, borderColor: 'rgba(255,255,255,.12)', padding: 22 }, eyebrow: { color: theme.colors.accent, fontSize: 9, fontWeight: '800', letterSpacing: 1.5 }, instruction: { color: '#fff', fontSize: 23, lineHeight: 29, fontWeight: '900', marginTop: 9 }, landmark: { color: '#AAB3C4', fontSize: 12, lineHeight: 18, marginTop: 8 }, beaconButton: { height: 48, borderRadius: 15, marginTop: 17 }, 
+  permissionPage: { flex: 1, backgroundColor: theme.colors.background, alignItems: 'center', justifyContent: 'center', padding: 30 }, permissionIcon: { width: 82, height: 82, borderRadius: 26, backgroundColor: 'rgba(124,92,255,.14)', alignItems: 'center', justifyContent: 'center', marginBottom: 24 }, permissionIconText: { color: theme.colors.primarySoft, fontSize: 34 }, permissionTitle: { color: theme.colors.text, fontSize: 28, fontWeight: '900', marginBottom: 12 }, permissionText: { color: theme.colors.textSubtle, textAlign: 'center', fontSize: 14, lineHeight: 22, maxWidth: 340 }, allowButton: { width: '100%', height: 54, borderRadius: 17, marginTop: 28 }, cancelButton: { padding: 18 }, cancelText: { color: theme.colors.textSubtle }
 });

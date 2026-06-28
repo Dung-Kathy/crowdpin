@@ -1,20 +1,35 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text, ViewStyle } from 'react-native';
 import { theme } from '../theme/theme';
+
+type ButtonVariant = 'primary' | 'secondary' | 'danger';
 
 type GradientButtonProps = {
   label: string;
   onPress: () => void;
-  primary?: boolean;
+  variant?: ButtonVariant;
+  style?: ViewStyle;
 };
 
-export function GradientButton({ label, onPress, primary = true }: GradientButtonProps) {
+export function GradientButton({ label, onPress, variant = 'primary', style }: GradientButtonProps) {
   return (
-    <Pressable style={[styles.button, primary ? styles.primary : styles.secondary]} onPress={onPress}>
-      <Text style={[styles.label, primary ? styles.primaryText : styles.secondaryText]}>{label}</Text>
+    <Pressable style={[styles.button, variantStyles[variant], style]} onPress={onPress}>
+      <Text style={[styles.label, variant === 'secondary' ? styles.secondaryText : styles.lightText]}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
+
+const variantStyles: Record<ButtonVariant, ViewStyle> = {
+  primary: { backgroundColor: theme.colors.primary },
+  secondary: {
+    backgroundColor: 'rgba(255,255,255,0.06)',
+    borderWidth: 1,
+    borderColor: theme.colors.border
+  },
+  danger: { backgroundColor: theme.colors.danger }
+};
 
 const styles = StyleSheet.create({
   button: {
@@ -23,18 +38,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center'
   },
-  primary: {
-    backgroundColor: theme.colors.primary
-  },
-  secondary: {
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderWidth: 1,
-    borderColor: theme.colors.border
-  },
   label: {
     fontWeight: '700'
   },
-  primaryText: {
+  lightText: {
     color: '#fff'
   },
   secondaryText: {
